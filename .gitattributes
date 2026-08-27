@@ -1,0 +1,9 @@
+# Store and check out every text file with LF, whatever the platform.
+* text=auto eol=lf
+
+# The mined lexicons are gzip, not text: never touch their bytes.
+*.gz binary
+
+# The data tables are UTF-8 text and must stay LF, since they are read by
+# codepoint and shipped inside the wheel.
+*.tsv text eol=lf
