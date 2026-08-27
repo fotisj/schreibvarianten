@@ -1,0 +1,49 @@
+# Licence of the bundled lexical data
+
+This applies to everything under `src/schreibvarianten/data/`:
+
+- `attested.tsv.gz` — 132,825 historical/modern spelling pairs with frequencies
+- `stems.tsv.gz` — 112,634 modern types used for compound decomposition
+
+Those two files are **not** covered by the MIT licence of the source code. They are
+licensed under **Creative Commons Attribution-NonCommercial 4.0 International
+(CC BY-NC 4.0)**: https://creativecommons.org/licenses/by-nc/4.0/
+
+`prereform.tsv` is hand-written for this project and is MIT, like the code.
+
+## Why, and where it comes from
+
+The chain of derivation is:
+
+1. **Deutsches Textarchiv (DTA)**, Berlin-Brandenburgische Akademie der
+   Wissenschaften — historical prints, transcribed and aligned.
+   Licensed **CC BY-NC 3.0 / CC BY-NC-SA**. https://www.deutschestextarchiv.de/
+2. **DTA EvalCorpus (DTAEC)** — a parallel corpus aligning those prints with modern
+   editions.
+3. **`aehrm/dtaec-lexicon`** — a type-level lexicon extracted from DTAEC, released
+   under CC0 1.0 with the note that attribution conditions on the source materials
+   still apply. https://huggingface.co/datasets/aehrm/dtaec-lexicon
+   See Anton Ehrmanntraut, *Historical German Text Normalization Using Type- and
+   Token-Based Language Modeling*, arXiv:2409.02841.
+4. **This package** — the lexicon filtered, aggregated and reshaped by
+   `tools/mine_dtaec.py`.
+
+Step 3 is a CC0 dedication, but the underlying DTA material at step 1 is
+non-commercial. Rather than rely on the CC0 dedication clearing that restriction,
+this package takes the conservative reading and passes the **non-commercial**
+condition through to the data it ships.
+
+## What that means for you
+
+- Research, teaching and any other non-commercial use: go ahead, with attribution.
+- Commercial use of the **code**: fine, it is MIT.
+- Commercial use of the **bundled data**: not granted here. Either obtain permission
+  from the rights holders of the DTA material, or rebuild the tables from a source
+  you are licensed for — `tools/mine_dtaec.py` shows exactly what the build does, and
+  the package works with any tables in the same format.
+
+## Attribution
+
+> Deutsches Textarchiv. Grundlage für ein Referenzkorpus der neuhochdeutschen
+> Sprache. Herausgegeben von der Berlin-Brandenburgischen Akademie der
+> Wissenschaften, Berlin. https://www.deutschestextarchiv.de/

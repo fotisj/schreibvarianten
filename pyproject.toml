@@ -8,7 +8,10 @@ version = "0.3.0"
 description = "Historical German spelling variants for the long 19th century (1780-1920)"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+# MIT for the source code; the lexicons under src/schreibvarianten/data/ are
+# derived from Deutsches Textarchiv material and stay non-commercial. See
+# LICENSE and LICENSE-DATA.
+license = { text = "MIT AND CC-BY-NC-4.0" }
 keywords = ["german", "orthography", "historical", "digital-humanities", "normalization"]
 dependencies = []
 
@@ -20,7 +23,7 @@ dev = ["pytest"]
 schreibvarianten = "schreibvarianten.cli:main"
 
 [tool.hatch.build.targets.wheel]
+# The data tables live inside the package directory, so they come along with it.
+# Do not add a force-include for them as well: the wheel then gets two entries at
+# the same path and the build fails.
 packages = ["src/schreibvarianten"]
-
-[tool.hatch.build.targets.wheel.force-include]
-"src/schreibvarianten/data" = "schreibvarianten/data"

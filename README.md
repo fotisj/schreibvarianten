@@ -228,5 +228,17 @@ python tools/mine_dtaec.py
 
 ## License
 
-MIT. The bundled lexicon derives from the DTA-EC lexicon (CC0), itself derived from
-Deutsches Textarchiv material (CC BY-NC).
+Dual, and the split matters:
+
+- **Code** — MIT. See [`LICENSE`](LICENSE).
+- **Bundled lexicons** (`src/schreibvarianten/data/*.tsv.gz`) — CC BY-NC 4.0. See
+  [`LICENSE-DATA`](LICENSE-DATA).
+
+The lexicons come from the DTA-EC lexicon, released CC0, which is itself derived from
+Deutsches Textarchiv material published under CC BY-NC. Rather than lean on the CC0
+dedication to clear that, this package passes the non-commercial condition through.
+So: research and teaching are fine with attribution; commercial use of the code is
+fine; commercial use of the shipped data is not granted here, and you would need to
+either clear it with the rights holders or rebuild the tables from a source you are
+licensed for. `tools/mine_dtaec.py` shows exactly what the build does, and the package
+runs on any tables in the same format.
