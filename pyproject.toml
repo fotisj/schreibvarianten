@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "schreibvarianten"
+version = "0.3.0"
+description = "Historical German spelling variants for the long 19th century (1780-1920)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["german", "orthography", "historical", "digital-humanities", "normalization"]
+dependencies = []
+
+[project.optional-dependencies]
+mine = ["pandas", "pyarrow", "huggingface_hub"]
+dev = ["pytest"]
+
+[project.scripts]
+schreibvarianten = "schreibvarianten.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/schreibvarianten"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/schreibvarianten/data" = "schreibvarianten/data"
